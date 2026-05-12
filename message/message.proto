@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+option go_package = "./message";
+
+message HelloRequest  {
+  string message = 1;
+}
+
+message HelloResponse {
+  int32 status =1;
+  string message = 2;
+}
+
+
+service SampleRequest {
+  rpc SendHelloRequest(HelloRequest) returns (HelloResponse) {}
+}
